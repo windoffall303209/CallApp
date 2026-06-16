@@ -1,0 +1,11 @@
+<resources>
+    <color name="metal_text">#D8D8D8</color>
+    <color name="metal_text_shadow">#000000</color>
+    <color name="black">#000000</color>
+    <color name="alpha_0">#00000000</color>
+    <!-- Màu chữ bạc -->
+    <color name="text_silver">#E6E6E6</color>
+
+    <!-- Bóng chữ đen mờ để chữ nổi trên nền thép -->
+    <color name="text_shadow_dark">#AA000000</color>
+</resources>

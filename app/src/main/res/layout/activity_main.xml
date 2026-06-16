@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen_carbon"
+    android:padding="8dp"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- RECYCLERVIEW: rail/cables được vẽ bằng RailsGapDecoration -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/appRecyclerView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/alpha_0"
+        android:elevation="2dp"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:scrollbars="none"
+        app:layout_constraintTop_toBottomOf="@id/headerContainer"
+        app:layout_constraintBottom_toTopOf="@id/footerContainer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- HEADER: cosplay FOOTER -->
+    <FrameLayout
+        android:id="@+id/headerContainer"
+        android:layout_width="0dp"
+        android:layout_height="72dp"
+        android:background="@color/alpha_0"
+        android:elevation="10dp"
+        android:translationZ="10dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Header bar: giữ riêng chiều cao giống bottom_bar -->
+        <ImageView
+            android:id="@+id/headerBar"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="64dp"
+            android:layout_marginEnd="64dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_header_bar" />
+
+        <!-- Header metal trái: làm giống bottom metal -->
+        <ImageView
+            android:id="@+id/headerLeftMetal"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="start|center_vertical"
+            android:scaleType="fitXY"
+            android:rotation="180"
+            android:src="@drawable/bg_metal" />
+
+        <ImageButton
+            android:id="@+id/searchButton"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="start|center_vertical"
+            android:background="@color/alpha_0"
+            android:contentDescription="Tìm ứng dụng"
+            android:padding="22dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_search_24" />
+
+        <!-- Header metal phải: tìm app bằng giọng nói -->
+        <ImageView
+            android:id="@+id/headerRightMetal"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="end|center_vertical"
+            android:scaleType="fitXY"
+            android:rotation="180"
+            android:src="@drawable/bg_metal" />
+
+        <ImageButton
+            android:id="@+id/headerVoiceSearchButton"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="end|center_vertical"
+            android:background="@color/alpha_0"
+            android:contentDescription="Tìm app bằng giọng nói"
+            android:padding="22dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_mic_24" />
+
+        <!-- Chữ header: bám theo header_bar, không theo cục metal -->
+        <TextView
+            android:id="@+id/headerTitle"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="64dp"
+            android:layout_marginEnd="64dp"
+            android:background="@color/alpha_0"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="Mở app bằng chạm"
+            android:textColor="@color/metal_text"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:shadowColor="@color/metal_text_shadow"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="2" />
+
+        <EditText
+            android:id="@+id/searchEditText"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="64dp"
+            android:layout_marginEnd="64dp"
+            android:background="@color/alpha_0"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:hint="Tìm app"
+            android:imeOptions="actionDone"
+            android:includeFontPadding="false"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:singleLine="true"
+            android:textColor="@color/metal_text"
+            android:textColorHint="#99E6E6E6"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- FOOTER -->
+    <FrameLayout
+        android:id="@+id/footerContainer"
+        android:layout_width="0dp"
+        android:layout_height="72dp"
+        android:background="@color/alpha_0"
+        android:elevation="10dp"
+        android:translationZ="10dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Bottom bar giữ riêng, không phóng theo bottom metal -->
+        <ImageView
+            android:id="@+id/footerBar"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="64dp"
+            android:layout_marginEnd="64dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_bottom_bar" />
+
+        <!-- Bottom metal trái -->
+        <ImageView
+            android:id="@+id/footerLeftMetal"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="start|center_vertical"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_bottom_metal" />
+
+        <!-- Bottom metal phải -->
+        <ImageView
+            android:id="@+id/footerRightMetal"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="end|center_vertical"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_bottom_metal" />
+
+        <!-- Chữ footer -->
+        <TextView
+            android:id="@+id/footerTitle"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="64dp"
+            android:layout_marginEnd="64dp"
+            android:background="@color/alpha_0"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="Ẩn menu"
+            android:textColor="@color/metal_text"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:shadowColor="@color/metal_text_shadow"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="2" />
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/hiddenModeContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_screen_carbon"
+        android:elevation="30dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/voiceSearchButton"
+            android:layout_width="128dp"
+            android:layout_height="128dp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="96dp"
+            android:background="@drawable/bg_metal"
+            android:contentDescription="Tìm bằng giọng nói"
+            android:padding="42dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_mic_24" />
+
+        <TextView
+            android:id="@+id/hiddenPromptText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="96dp"
+            android:layout_marginEnd="24dp"
+            android:gravity="center"
+            android:text="Hãy ra lệnh gọi app hoặc chuyển về chế độ Menu"
+            android:textColor="@color/metal_text"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:shadowColor="@color/metal_text_shadow"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="2" />
+
+        <TextView
+            android:id="@+id/showMenuButton"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginStart="72dp"
+            android:layout_marginEnd="72dp"
+            android:layout_marginBottom="36dp"
+            android:background="@drawable/bg_bottom_bar"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="Hiện menu"
+            android:textColor="@color/metal_text"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:shadowColor="@color/metal_text_shadow"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="2" />
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,623 @@
+PRODUCT SPECIFICATION V7
+
+Tên hiển thị trên điện thoại / Store (tiếng Việt)
+
+Tên store : GỌI APP — Phản Xạ Rảnh Tay
+
+Tên hiển thị trên điện thoại : GỌI APP
+
+Tên gọi tắt : GỌI APP
+
+Tên hiển thị trên điện thoại / Store (Locale: Quốc tế / Tiếng Anh)
+Tên store : VOICE LAUNCHER — Hands-free app opener
+
+Tên hiển thị trên điện thoại : VOICE LAUNCHER
+
+Tên gọi tắt : VOICE LAUNCHER
+
+(Hệ thống tự động nhận diện ngôn ngữ máy: Nếu là Tiếng Việt thì hiển thị "GỌI APP", nếu là ngôn ngữ khác thì hiển thị "VOICE LAUNCHER").
+
+
+───
+
+LOGO / ICON
+
+Phương án 1
+
+Lớp nền cuối cùng (Background)
+
+Một khối hình vuông bo góc (Squircle) màu tối lì (Đen Carbon hoặc Xám Nòng Súng) tạo cảm giác chắc chắn, tối giản và mang tính hệ thống.
+
+Lớp nền trung gian (The Silhouette)
+
+Một tia sét dựng đứng được phóng lớn và làm
+
+chìm xuống nền bằng độ mờ khoảng 15–20% so với nền chính. Tia sét đóng vai trò như nguồn năng lượng xuyên suốt toàn bộ bố cục.
+
+───
+
+PHẦN 1
+
+TRIẾT LÝ SẢN PHẨM
+
+GỌI APP là một công cụ phản xạ cơ học tối giản giúp người dùng kích hoạt nhanh ứng dụng bằng thao tác chạm hoặc tín hiệu âm thanh.
+
+GỌI APP không phải trợ lý ảo.
+
+GỌI APP không mở khóa ứng dụng.
+
+GỌI APP không điều khiển ứng dụng.
+
+GỌI APP không thay thế chức năng bên trong ứng dụng.
+
+GỌI APP chỉ thay thế ba thao tác:
+
+Lướt màn hình
+Tìm ứng dụng
+Chạm Launcher Icon
+
+Ngay khi Launcher Intent được kích hoạt, mọi hành vi tiếp theo hoàn toàn thuộc về Hệ điều hành và Ứng dụng đích.
+
+GỌI APP không can thiệp sau điểm Launcher Intent.
+
+───
+
+4 CAM KẾT CỐT LÕI
+
+
+Local First
+
+Không xử lý đám mây
+Không Internet bắt buộc
+Không gửi dữ liệu âm thanh ra ngoài thiết bị
+Không NLP
+Không STT
+Không AI hội thoại
+Không hiểu ngữ nghĩa câu nói
+Can Thiệp Nông. Chỉ làm việc tại lớp Launcher Intent.
+
+Mục tiêu cuối cùng:
+
+Từ:
+
+Tìm App → Chạm Ap
+
+Tiến tới:
+
+GỌI APP
+
+Nhưng luôn cho phép quay về Menu thủ công bất kỳ lúc nào.
+
+───
+
+PHẦN 2
+
+RANH GIỚI BẢO MẬT
+
+GỌI APP không quét bên trong:
+
+Secure Folder
+Private Space
+Work Profile
+Dual App
+
+Các không gian bảo mật tương tự
+
+Nếu hệ điều hành cung cấp Launcher Icon công khai:
+
+Ứng dụng đó được xem là App hợp lệ và có thể được GỌI APP.
+
+GỌI APP không:
+
+Mở khóa
+Vượt xác thực
+Can thiệp sinh trắc học
+Truy cập dữ liệu bên trong
+
+Nếu không tồn tại Launcher Icon công khai:
+
+───
+
+
+PRODUCT RULES TOÀN HỆ THỐNG
+
+Không chạy nền liên tục
+
+Không lắng nghe âm thanh ngầm.
+
+Không ghi nhận tín hiệu khi ứng dụng chưa được người dùng kích hoạt.
+Không nhận quảng cáo.
+___
+Mỗi file sample lưu có 6 thành phần.
+Duation để lọc thô, giảm bớt số lần chạy DTW
+MFCC dùng để so khớp mẫu bằng DTW
+AppIcon
+AppName
+PackageName để thực thi
+Lastused để xóa sample cũ.
+
+Lastused lấy theo giờ hệ thống, Nếu giờ hệ thống nhỏ hơn MAX(lastusedtime) thì lấy MAX(lastusedtime)+1
+Cập nhật ứng dụng bằng cách đăng ký BroadcastReceiver
+Hiện menu đầy đủ để gọi app bằng chạm (giai đoạn 1) hoặc vừa gọi bằng lệnh vừa huấn luyện (giai đoạn 2 - ghi nhớ thêm mẫu).
+
+───
+
+MÔ HÌNH PHÁT TRIỂN
+
+Giai đoạn 1
+
+GỌI APP BẰNG CHẠM
+
+Lần đầu thì dùng PackageManager để lưu danh
+
+sách
+
+Sau đó BroadcastReceiver để cập nhật theo thời gian thực
+
+Danh sách lưu : Duation, MFCC, AppIcon, AppName, PackageName, Lastused.
+Lastused lấy theo giờ hệ thống, Nếu giờ hệ thống nhỏ hơn MAX(lastusedtime) thì lấy MAX(lastusedtime)+1
+
+Màn hình : Trên cùng :"Giai đoạn 1 : Gọi app bằng chạm" + nút tìm kiếm.
+Giữa : Icon + tên app (mỗi dòng 1 thẻ, bo tròn 2 đầu).
+Dưới cùng : nút bấm "Giai đoạn 2 : mở app bằng lệnh" tiếng Việt và Tiếng Anh tùy ngôn ngữ điện thoại.
+Màn hình tự động co giãn theo điện thoại
+
+Hoạt động
+Nhấn nút tìm kiếm, gõ chữ theo tên ứng dụng để tìm kiếm.
+Chạm vào dòng tên ứng dụng để gọi ứng dụng.
+Nhấn nút "Giai đoạn 1 : mở app bằng lệnh" để chuyển sang giai đoạn 2.
+Khi chạm hiện thông báo :
+"Giai đoạn 1 hoàn toàn miễn phí. Giai đoạn 2 nâng cấp gọi app bằng lệnh nhưng mất phí để khuyến khích nhà phát triển. Bạn nên cân nhắc."
+
+Hiện 2 nút đồng thời với thông báo :
+Ở lại giai đoạn 1
+Nâng cấp giai đoạn 2
+
+Ở lại giai đoạn 1 : Quay về giao diện Giai đoạn 1.
+
+Nâng cấp giai đoạn 2:
+
+Thanh toán
+Kích hoạt Giai đoạn 2
+
+───
+
+Giai đoạn 2
+
+GỌI APP BẰNG LỆNH
+
+Tiếp tục sử dụng file data của giai đoạn 1.
+Vẫn dùng BroadcastReceiver để cập nhật theo thời gian thực
+Lấp đầy dần dần 2 trường MFCC và duration
+
+Có đóng phí.
+
+Mục tiêu:
+
+Thay thế hoàn toàn thao tác tìm App và chạm
+
+App bằng tín hiệu âm thanh.
+
+Màn hình : Trên cùng :"Giai đoạn 2 : Gọi app bằng lệnh" + nút tìm kiếm.
+Giữa : Icon + tên app + nút Micro (mỗi dòng 1 thẻ, bo tròn 2 đầu).
+Dưới cùng : nút bấm "Ẩn menu"
+Tiếng Việt và Tiếng Anh tùy ngôn ngữ điện thoại.
+Màn hình tự động co giãn theo điện thoại.
+
+Hoạt động :
+Nhấn nút tìm kiếm, gõ chữ theo tên ứng dụng để tìm kiếm.
+Chạm vào Micro cuối dòng tên ứng dụng để gọi ứng dụng bằng lệnh (âm thanh tùy ý).
+Nhấn nút "Ẩn menu" để chuyển sang chế độ ẩn hoàn toàn menu, chỉ còn Icon GỌI APP ở màn hình chính, nhấn vào Icon chuyển đến màn hình gồm có hình Micro phóng to và dòng chữ : "Hãy ra lệnh gọi app hoặc chuyển về chế độ Menu".
+
+Dòng nhắc tồn tại cho tới khi phát hiện âm thanh đầu tiên.
+Thời gian thu âm tới khi có khoảng lặng lớn hơn 1s hoặc tổng thời gian quá 3s.
+
+───
+
+QUẢN LÝ GÓI CƯỚC & THÔNG BÁO
+Hệ thống sẽ thực hiện kiểm tra định kỳ (Background Check) dựa trên Unix Timestamp để tự động hóa quy trình quản lý thuê bao theo 3 giai đoạn:
+1. Cảnh báo tiền hạn (Trước 5 ngày)
+Điều kiện: (GoogleExpiryTimestamp - CurrentTime) <= 5 ngày.
+Thông báo: "Gói Pro của bạn sắp hết hạn sau 5 ngày nữa. Đừng bỏ lỡ các tính năng gọi app bằng giọng nói, hãy gia hạn ngay để trải nghiệm không bị gián đoạn!"
+
+2. Giai đoạn ân hạn (Grace Period - 5 ngày sau hạn)
+Điều kiện: CurrentTime > GoogleExpiryTimestamp và CurrentTime <= (GoogleExpiryTimestamp + 5 ngày).
+Thông báo: "Gói Pro của bạn vừa hết hạn. Chúng tôi dành tặng bạn 5 ngày ân hạn để sử dụng đầy đủ tính năng trước khi chuyển về bản Miễn phí. Vui lòng gia hạn để tiếp tục!"
+Trạng thái: Vẫn cho phép chạy Engine GĐ2 bình thường.
+3. Kết thúc hoàn toàn
+Điều kiện: CurrentTime > (GoogleExpiryTimestamp + 5 ngày).
+Thông báo: "Gói Pro của bạn đã hết hạn. Hệ thống đã chuyển về bản Miễn phí. Cảm ơn bạn đã đồng hành!"
+Trạng thái: Tự động khóa Engine GĐ2, chuyển UI về GĐ1.
+
+Yêu cầu kỹ thuật: * Sử dụng Unix Timestamp cho mọi phép so sánh.
+Khi hết hạn ân hạn, hệ thống phải tự động xử lý mà không cần người dùng thao tác.
+Thông báo phải được gửi dưới dạng Local Notification để đảm bảo hiển thị đúng thời điểm.
+
+ANTI CHEAT ;
+kiểm tra current time vơi lastusedtime trong file mẫu
+Nếu nhỏ hơn bật chế độ kiểm tra thường xuyên mỗi khi có mạng.
+Nếu lớn hơn vượt quá ngày đến hạn (ngày mua cước + kỳ hạn) bật chế độ kiểm tra thường xuyên mỗi khi có mạng.
+So sánh GoogleExpiryTimestamp, nếu hết hạn chuyển về giai đoạn 1, nếu còn hạn thì tiếp tục.
+_____
+
+
+HỘP THOẠI CHỐNG CHẠM NHẦM
+
+Khi người dùng nhấn Mic cấu hình của một App:
+
+Hiển thị popup ba dòng:
+
+Dòng 1:
+Tên App phía trên
+
+Dòng 2:
+Tên App vừa chọn
+
+Dòng 3:
+Tên App phía dưới
+Hoặc 2 dòng nếu chạm app đầu tiên hoặc cuối cùng.
+Người dùng xác nhận đúng App trước khi bắt đầu ghi mẫu.
+
+Cho phép bật hoặc tắt bằng tùy chọn Chế độ nhanh.
+
+───
+
+KIỂM TRA QUYỀN MICRO
+
+Trước khi khởi tạo bất kỳ luồng ghi âm nào:
+
+Bắt buộc kiểm tra quyền Micro.
+
+Nếu quyền hợp lệ:
+
+Tiếp tục quy trình.
+
+Nếu quyền bị từ chối hoặc bị Android tự động thu hồi:
+
+Không mở Micro
+
+Không crash
+Hiển thị yêu cầu cấp quyền
+Nếu yêu cầu cấp quyền micro không được, chuyển về menu đầy đủ để user chọn bằng cách chạm
+───
+
+QUAN HỆ GIỮA LỆNH VÀ APP
+
+Một App có nhiều lệnh
+
+Ví dụ Grab:
+
+Grab
+Xe
+Taxi
+
+───
+
+Một lệnh có nhiều App
+
+Ví dụ:
+
+Gọi xe
+
+Có thể kích hoạt:
+
+Grab
+Be
+Xanh SM
+Không cần phân nhóm theo lệnh (nhiều app) hoặc theo app (nhiều lệnh). Mỗi dòng lưu là 1 mẫu âm thanh gắn với 1 app nhất định. Ưang dụng tự động tìm kiếm những app trùng mẫu âm thanh, hoặc tự động tìm kiếm số mẫu âm thanh tối đa (5)  được gắn với 1 app.
+───
+
+ENGINE NHẬN DẠNG
+
+Pipeline:
+
+PCM Raw
+
+↓
+
+FFT Gate
+
+↓
+
+MFCC Extraction
+
+↓
+
+DTW Matching
+
+↓
+
+Best Score Ranking
+
+↓
+
+Mapping
+
+───
+
+Trích xuất đặc trưng
+
+PCM 16-bit
+
+16 kHz
+
+MFCC:
+
+13 hệ số
+
+Khung:
+
+25ms
+
+───
+
+So khớp DTW
+
+Quét toàn bộ kho mẫu.
+
+So sánh khoảng cách DTW.
+
+Xếp hạng theo độ tương đồng.
+
+───
+
+SAFE ZONE
+
+Safe Zone cố định:
+
+85 → 100
+
+Không sử dụng ngưỡng động.
+
+───
+
+KỊCH BẢN NHẬN DẠNG
+
+Không có App nào trong Safe Zone
+
+0 App
+
+→ Menu đầy đủ, gọi bằng chạm, học
+
+→ Ghi nhớ trạng thái Hiện Menu
+
+───
+
+Chỉ có 1 App trong Safe Zone, score>=90
+Gọi app đích
+
+───
+
+
+Chỉ có 1 App trong Safe Zone, score<90
+
+Kích hoạt Adaptive Window.
+
+Adaptive Window:
+
+100 - Best Score
+
+Ví dụ:
+
+Best Score = 86
+
+Adaptive Window = 14
+
+Ngưỡng phụ:
+
+≥ 72
+
+Nếu không có App phù hợp:
+
+
+→ Gọi app đích
+
+→ Không học
+
+Nếu có thêm App phù hợp:
+
+→ Menu rút gọn, chạm gọi app đích, không học.
+
+───
+
+MENU RÚT GỌN
+
+Sinh ra khi:
+
+Chỉ có 1 App trong Safe Zone nhưng sát biên.
+Adaptive Window tìm thấy thêm App nghi ngờ
+
+Hiển thị:
+
+Toàn bộ ứng viên.
+
+Không giới hạn số dòng.
+
+Không cắt Top 5.
+
+Sắp xếp theo độ tương đồng giảm dần.
+
+Người dùng chạm App bất kỳ:
+
+→ Xác nhận hợp lệ.
+
+→ Không học.
+
+───
+
+NHÓM APP ĐÍCH :
+
+Có từ 2 App trở lên trong Safe Zone
+
+→ Nhóm app đích
+
+Không xem là phân vân.
+
+Không hiện Menu chọn 1 App.
+
+Nhóm app được tạo tức thời từ kết quả nhận dạng. Đó chỉ là nhóm ứng dụng có mẫu lệnh khớp >85
+
+Nếu số lượng vượt quá 5 App:
+
+Lấy 5 App có điểm tương đồng cao nhất làm nhóm app đích
+
+_____
+
+THỰC THI GỌI NHÓM APP THEO PHẢN HỒI THỰC TẾ
+Nhóm app là mục tiêu logic được sinh từ kết quả nhận dạng và không phụ thuộc vào một phương thức thực thi cố định.
+Luồng thực thi ưu tiên
+Sau khi nhóm app được tạo ra:
+→ Hệ thống ưu tiên lần lượt gọi từng app theo thứ tự LastusedTime, app sau mở background, cách nhau 1s.
+
+Ví dụ:
+"Gọi xe"
+có thể kích hoạt:
+Grab
+Be
+Xanh SM
+
+Nếu việc thực thi thành công (gọi ít nhất 1 app)
+→ Ghi nhớ chế độ nhóm app
+→ Các lần sau tiếp tục sử dụng nhóm app
+Xử lý khi thực thi không thành công
+Trong quá trình kích hoạt nhóm app, nếu hệ thống không thể hoàn thành việc kích hoạt bất cứ ứng dụng nào.
+
+→ Hệ thống dừng chuỗi kích hoạt.
+→ Không tiếp tục lặp lại.
+→ Không cố gắng vượt qua giới hạn của nền tảng.
+→ Chuyển  sang Menu rút gọn. Menu rút gọn hiển thị toàn bộ ứng viên thuộc nhóm app theo thứ tự điểm tương đồng giảm dần để người dùng chọn ứng dụng mong muốn không cắt top 5.
+→ Ghi nhớ chế độ này.
+
+→ Các lần sau hiển thị Menu rút gọn trực tiếp mà không thử lại.
+
+Trạng thái ghi nhớ hiển thị Menu rút gọn có thể được đặt lại khi ứng dụng hoặc hệ điều hành có thay đổi lớn.
+Nguyên tắc bảo toàn nhóm app
+Nhóm app luôn là kết quả nhận dạng ngữ cảnh động.
+Menu rút gọn chỉ là cơ chế dự phòng khi việc kích hoạt nhóm app không thể hoàn thành trên thiết bị hiện tại.
+Nhóm app không được lưu thành dữ liệu riêng.
+Triết lý một lệnh có thể đại diện cho nhiều ứng dụng vẫn được giữ nguyên trong mọi trường hợp.
+
+───
+
+AUTO LEARN
+
+
+Chỉ học từ Menu.
+
+Quy trình:
+
+Menu đầy đủ.
+
+↓
+
+Người dùng chạm App
+
+↓
+
+Xác nhận hợp lệ
+
+↓
+
+Lưu mẫu mới
+
+Không hỏi lại.
+
+Hoặc khi người dùng chạm nút Micro để ra lệnh, lưu mẫu âm thanh mới, ghi đè mẫu cũ nhất nếu tổng số mẫu vượt 5.
+
+───
+
+KHÔNG HỌC TRONG CÁC TRƯỜNG HỢP
+
+GỌI APP trực tiếp - Không học.
+
+Nhóm app - Không học.
+
+Menu rút gọn - Không học.
+
+Chỉ Menu đầy đủ, người dùng gọi bằng cách chạm vào micro tương ứng dòng tên app mới được xem là xác nhận rõ ràng từ người dùng để học.
+
+───
+
+
+QUẢN LÝ MẪU
+
+Mỗi App:
+
+Tối đa 5 mẫu.
+
+Khi vượt quá:
+
+Loại bỏ mẫu có Last Used Time cũ nhất.
+
+───
+
+LAST USED TIME
+
+Là tiêu chí duy nhất dùng để đào thải mẫu.
+
+───
+
+GHI NHỚ TRẠNG THÁI GIAO DIỆN
+
+
+Ẩn menu
+Hiện Menu
+
+───
+
+CHUYỂN ĐỔI GIỮA HIDDEN VÀ MENU
+
+Người dùng chuyển trạng thái bằng hành vi sử dụng.
+
+Chuyển sang Hidden
+
+Nhấn:
+
+Ẩn Menu
+
+Chuyển sang Hiện Menu khi:
+Lệnh sai
+
+Lệnh mới
+Không có kết quả gọi App hợp lệ
+
+───
+
+QUY TẮC HỌC TỪ SỰ KIỆN HIẾM
+
+Nếu tiếng ồn hoặc môi trường vô tình tạo ra mẫu mới:
+
+Không gây ảnh hưởng nghiêm trọng
+Vẫn còn các mẫu khác bảo vệ hệ thống
+Nếu không lặp lại sẽ tự bị đào thải bởi Last Used Time
+Nếu lặp lại thường xuyên sẽ trở thành hành vi ổn định mới
+
+───
+
+
+TÊN APP
+
+Tên App luôn lấy từ Hệ điều hành.
+
+Người dùng muốn gọi bằng biệt danh:
+
+VCB
+Ngân hàng
+Tiền
+Vịt Còm
+
+thì sử dụng lệnh âm thanh tương ứng.
+
+───
+
+ICON HIỂN THỊ
+
+Chỉ làm việc với Launcher Icon công khai.
+
+
+Không truy cập dữ liệu bên trong các không gian bảo mật.
+
+───
+
+
+Kết thúc Product Specification V7

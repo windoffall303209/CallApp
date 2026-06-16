@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/itemRoot"
+    android:layout_width="match_parent"
+    android:layout_height="70dp"
+    android:background="@color/alpha_0"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <FrameLayout
+        android:id="@+id/itemBody"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_gravity="center_vertical"
+        android:background="@color/alpha_0"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- bg_item ở giữa: bg_metal - bg_item - bg_metal -->
+        <ImageView
+            android:id="@+id/itemBackground"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="64dp"
+            android:layout_marginEnd="64dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_item" />
+
+        <!-- Tên app -->
+        <TextView
+            android:id="@+id/appNameText"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="64dp"
+            android:layout_marginEnd="64dp"
+            android:background="@color/alpha_0"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="Facebook"
+            android:textColor="@color/metal_text"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:shadowColor="@color/metal_text_shadow"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="2" />
+
+        <!-- Metal trái -->
+        <ImageView
+            android:id="@+id/leftMetal"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="start|center_vertical"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_metal" />
+
+        <!-- Icon chữ cái -->
+        <ImageView
+            android:id="@+id/letterIcon"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="17dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icon_a" />
+
+        <!-- Metal phải -->
+        <ImageView
+            android:id="@+id/rightMetal"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="end|center_vertical"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_metal" />
+
+        <ImageButton
+            android:id="@+id/micButton"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="end|center_vertical"
+            android:background="@color/alpha_0"
+            android:contentDescription="Ghi mẫu giọng nói"
+            android:padding="20dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_mic_24" />
+
+    </FrameLayout>
+
+</FrameLayout>
